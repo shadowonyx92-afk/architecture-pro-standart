@@ -1,0 +1,24 @@
+@startuml ContainerDiagram_Deposits
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+Person(client, "Клиент", "Использует сайт или интернет-банк для подачи заявки на депозит")
+
+System_Boundary(bank_system, "Банк") {
+
+    Container(site, "Сайт банка", "PHP + React.js", "Позволяет новым клиентам подать заявку на депозит")
+    Container(ibank, "Интернет-банк", "ASP.NET MVC 4.5 + MS SQL", "Подача заявок, персонализированные ставки")
+    Container(ccenter, "Кол-центр", "Java Spring Boot + React.js + PostgreSQL", "Обрабатывает заявки с сайта")
+    Container(backend, "Бэк-офис", "Обработка ставок депозитов", "Сотрудники проверяют заявки, согласовывают ставки и передают в АБС")
+    Container(ABS, "АБС", "Delphi + Oracle", "Создаёт депозит, хранит документы")
+    Container(sms, "СМС-шлюз", "REST API", "Отправляет уведомления клиенту")
+}
+
+Rel(client, site, "Подаёт заявку")
+Rel(client, ibank, "Подаёт заявку и видит персонализированные ставки")
+Rel(site, ccenter, "Отправка заявки")
+Rel(ibank, backend, "Передача заявки на обработку")
+Rel(ccenter, backend, "Передача данных о заявках")
+Rel(backend, ABS, "Создание депозита и загрузка документов")
+Rel(backend, sms, "Отправка СМС уведомления")
+Rel(ibank, sms, "Отправка СМС при подтверждении заявки")
+@enduml

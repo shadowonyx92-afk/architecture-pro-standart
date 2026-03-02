@@ -1,0 +1,22 @@
+@startuml ContextDiagram_Deposits
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+Person(client, "Клиент", "Использует сайт или интернет-банк для подачи заявки на депозит")
+System(site, "Сайт банка", "PHP + React.js", "Позволяет новым клиентам подать заявку на депозит")
+System(ibank, "Интернет-банк", "ASP.NET MVC 4.5 + MS SQL", "Позволяет клиентам подать заявку и видеть персонализированные ставки")
+System(ccenter, "Кол-центр", "Java Spring Boot + React.js + PostgreSQL", "Обрабатывает заявки с сайта")
+System(backend, "Бэк-офис", "Обработка ставок депозитов", "Сотрудники проверяют заявки и согласовывают ставки")
+System(ABS, "АБС", "Delphi + Oracle", "Создаёт депозит и хранит документы")
+System(sms, "СМС-шлюз", "REST API с телеком-оператором", "Отправляет уведомления клиенту")
+System(DC, "Резервный ЦОД", "Резервная инфраструктура", "Обеспечивает отказоустойчивость")
+
+Rel(client, site, "Подаёт заявку")
+Rel(client, ibank, "Подаёт заявку, видит персонализированные ставки")
+Rel(site, ccenter, "Отправка заявки")
+Rel(ibank, backend, "Отправка заявки на депозит")
+Rel(ccenter, backend, "Передача данных о заявках")
+Rel(backend, ABS, "Создание депозита и загрузка документов")
+Rel(backend, sms, "Отправка СМС уведомления клиенту")
+Rel(ibank, sms, "Отправка СМС при подтверждении заявки")
+Rel(ABS, DC, "Резервное копирование данных")
+@enduml
