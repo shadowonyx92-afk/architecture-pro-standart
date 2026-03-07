@@ -1,0 +1,25 @@
+@startuml ContainerDiagram_Credit
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+Person(client, "Клиент", "Подаёт заявку на кредит")
+Person(b_office_emp, "Менеджер бэк-офиса", "Поддержка нестандартных случаев")
+
+System_Boundary(bank_system, "Банк") {
+    Container(ibank, "Интернет-банк", "ASP.NET + MS SQL", "Подаёт заявку, отображает предодобренные кредиты")
+    Container(site, "Сайт банка", "PHP + React.js", "Подаёт заявку на кредит")
+    Container(credit_pipeline, "Кредитный конвейер", "Camunda + Oracle", "Обрабатывает заявки, согласует условия")
+    Container(credit_scoring, "Кредитный скоринг", "Python + PostgreSQL + ML", "Вычисляет рейтинг клиента")
+    Container(sms, "СМС-шлюз", "REST API", "Отправка уведомлений клиенту")
+}
+
+System(bch, "Бюро кредитных историй", "Внешняя система", "Предоставляет кредитную историю клиента")
+
+Rel(client, ibank, "Просмотр предодобренных предложений / подача заявки")
+Rel(client, site, "Просмотр предодобренных предложений / подача заявки")
+Rel(ibank, credit_pipeline, "Передача заявки")
+Rel(site, credit_pipeline, "Передача заявки")
+Rel(credit_pipeline, credit_scoring, "Запрос скоринга")
+Rel(credit_scoring, bch, "Получение истории")
+Rel(credit_pipeline, sms, "Отправка уведомлений")
+Rel(b_office_emp, credit_pipeline, "Поддержка нестандартных заявок")
+@enduml
