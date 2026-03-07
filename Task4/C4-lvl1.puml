@@ -1,0 +1,25 @@
+@startuml ContextDiagram_Deposits_Updated
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+Person(client, "Клиент", "Использует сайт или интернет-банк для просмотра актуальных ставок депозитов")
+Person(ccenter_emp, "Сотрудник кол-центра", "Консультирует клиентов по телефону")
+Person(partner_cc_emp, "Сотрудник партнёрского кол-центра", "Консультирует клиентов партнёра")
+
+System(site, "Сайт банка", "PHP + React.js", "Показывает актуальные ставки депозитов")
+System(ibank, "Интернет-банк", "ASP.NET MVC + MS SQL", "Показывает актуальные ставки депозитов клиентам")
+System(ccenter, "Кол-центр банка", "Java + React.js + PostgreSQL", "Отображает актуальные ставки депозитов для сотрудников")
+System(backend, "Бэк-офис", "Обрабатывает и формирует ставки депозитов")
+System(ABS, "АБС", "Delphi + Oracle", "Хранит и обрабатывает ставки депозитов")
+System(file_export, "Система выгрузки файлов", "Генерирует CSV для партнёров")
+System(partner_cc, "Партнёрский кол-центр", "Внешняя система", "Импортирует CSV с актуальными ставками")
+
+Rel(client, site, "Просмотр актуальных ставок")
+Rel(client, ibank, "Просмотр актуальных ставок")
+Rel(ccenter_emp, ccenter, "Просмотр актуальных ставок")
+Rel(partner_cc_emp, partner_cc, "Консультации по ставкам через CSV")
+Rel(site, ccenter, "Передача ставок")
+Rel(ibank, backend, "Получение ставок для отображения")
+Rel(backend, ABS, "Запрос и хранение ставок")
+Rel(backend, file_export, "Передача актуальных ставок для партнёров")
+Rel(file_export, partner_cc, "Отправка CSV-файлов")
+@enduml
