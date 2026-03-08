@@ -1,0 +1,22 @@
+@startuml ContextDiagram_Credit
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+Person(client, "Клиент", "Подаёт заявку на кредит через интернет-банк или сайт")
+Person(b_office_emp, "Менеджер бэк-офиса", "Поддерживает заявки при нестандартных ситуациях")
+
+System(ibank, "Интернет-банк", "ASP.NET + MS SQL", "Подаёт заявки на кредит, показывает предодобренные предложения")
+System(site, "Сайт банка", "PHP + React.js", "Подаёт заявки на кредит")
+System(credit_pipeline, "Кредитный конвейер", "Camunda + Oracle", "Обрабатывает заявки, согласует условия")
+System(credit_scoring, "Кредитный скоринг", "Python + PostgreSQL + ML", "Вычисляет рейтинг клиента")
+System(bch, "Бюро кредитных историй", "REST API", "Предоставляет кредитную историю клиента")
+System(sms, "СМС-шлюз", "REST API", "Отправляет уведомления клиенту")
+
+Rel(client, ibank, "Просмотр и подача заявки")
+Rel(client, site, "Просмотр и подача заявки")
+Rel(ibank, credit_pipeline, "Передача заявки")
+Rel(site, credit_pipeline, "Передача заявки")
+Rel(credit_pipeline, credit_scoring, "Запрос скоринга")
+Rel(credit_scoring, bch, "Получение кредитной истории")
+Rel(credit_pipeline, sms, "Отправка уведомлений клиенту")
+Rel(b_office_emp, credit_pipeline, "Поддержка нестандартных заявок")
+@enduml
